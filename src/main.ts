@@ -9,13 +9,13 @@ async function bootstrap() {
   app.enableVersioning();
 
   const config = new DocumentBuilder()
-    .setTitle('Fiescrow')
-    .setDescription('The Fiescrow API description')
+    .setTitle('Project Title')
+    .setDescription('The Project API description')
     .setVersion('1.0')
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, documentFactory, {
-    customSiteTitle: 'Fiescrow API',
+    customSiteTitle: 'Project API',
   });
 
   app.enableShutdownHooks();
