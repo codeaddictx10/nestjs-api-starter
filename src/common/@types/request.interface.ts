@@ -1,6 +1,7 @@
-import { Request } from 'express';
+import { Request } from "express";
 
-export interface ExpressRequest extends Omit<Request, 'cookies' | 'headers'> {
+export interface ExpressRequest extends Omit<Request, "cookies" | "headers"> {
+  session?: unknown;
   user?: unknown;
   cookies?: Record<string, string | null>;
   headers?: Record<string, string | null>;

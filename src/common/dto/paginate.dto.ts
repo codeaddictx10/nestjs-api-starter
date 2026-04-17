@@ -1,5 +1,5 @@
-import { IsOptional, IsNumber, IsString, IsIn } from 'class-validator';
-import { Type } from 'class-transformer';
+import { IsOptional, IsNumber, IsString, IsIn } from "class-validator";
+import { Type } from "class-transformer";
 
 export class PaginationQueryDto {
   @IsOptional()
@@ -21,8 +21,8 @@ export class PaginationQueryDto {
   orderBy?: string;
 
   @IsOptional()
-  @IsIn(['asc', 'desc'])
-  sortBy?: 'asc' | 'desc' = 'asc';
+  @IsIn(["asc", "desc"])
+  sortBy?: "asc" | "desc" = "asc";
 
   @IsOptional()
   @IsString()

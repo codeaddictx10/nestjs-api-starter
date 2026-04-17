@@ -2,7 +2,7 @@ import {
   registerDecorator,
   ValidationArguments,
   ValidationOptions,
-} from 'class-validator';
+} from "class-validator";
 
 type ValidateDateOptions = {
   greaterThan?: Date;
@@ -19,7 +19,7 @@ export function ValidateDate(
 ) {
   return function (object: any, propertyName: string) {
     registerDecorator({
-      name: 'ValidateDate',
+      name: "ValidateDate",
       // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment
       target: object.constructor,
       propertyName,

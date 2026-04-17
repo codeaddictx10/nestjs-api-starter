@@ -3,9 +3,9 @@ import {
   Catch,
   ArgumentsHost,
   HttpException,
-} from '@nestjs/common';
-import { Response } from 'express';
-import { Response as ResponseInterface } from '@common/@types';
+} from "@nestjs/common";
+import { Response } from "express";
+import { Response as ResponseInterface } from "@common/@types";
 
 @Catch(HttpException)
 export class HttpExceptionFilter implements ExceptionFilter {

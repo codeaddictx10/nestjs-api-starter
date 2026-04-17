@@ -1,1 +1,1 @@
-export * from './validate.pipe';
+export * from "./validate.pipe";

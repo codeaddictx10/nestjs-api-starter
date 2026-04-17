@@ -10,12 +10,12 @@ import {
   ExecutionContext,
   CallHandler,
   BadRequestException,
-} from '@nestjs/common';
-import { FilesInterceptor } from '@nestjs/platform-express';
-import { Observable, catchError } from 'rxjs';
-import { diskStorage, memoryStorage, StorageEngine, MulterError } from 'multer';
-import { extname, join } from 'path';
-import * as multer from 'multer';
+} from "@nestjs/common";
+import { FilesInterceptor } from "@nestjs/platform-express";
+import { Observable, catchError } from "rxjs";
+import { diskStorage, memoryStorage, StorageEngine, MulterError } from "multer";
+import { extname, join } from "path";
+import * as multer from "multer";
 
 // Configuration interface
 export interface FileUploadConfig {
@@ -23,7 +23,7 @@ export interface FileUploadConfig {
   maxCount?: number;
   maxSize?: number; // in MB
   allowedExtensions?: string[];
-  storageType?: 'disk' | 'memory';
+  storageType?: "disk" | "memory";
   destination?: string;
   preserveOriginalName?: boolean;
   generateUniqueNames?: boolean;
@@ -33,9 +33,9 @@ export interface FileUploadConfig {
 const DEFAULT_FILE_CONFIG: Partial<FileUploadConfig> = {
   maxCount: 10,
   maxSize: 1, // 1MB
-  allowedExtensions: ['jpg', 'jpeg', 'png', 'pdf', 'doc', 'docx'],
-  storageType: 'disk',
-  destination: join(process.cwd(), 'uploads'),
+  allowedExtensions: ["jpg", "jpeg", "png", "pdf", "doc", "docx"],
+  storageType: "disk",
+  destination: join(process.cwd(), "uploads"),
   preserveOriginalName: true,
   generateUniqueNames: false,
 };
@@ -48,14 +48,14 @@ export class FileUploadErrorInterceptor implements NestInterceptor {
       catchError((error) => {
         if (error instanceof MulterError) {
           switch (error.code) {
-            case 'LIMIT_FILE_SIZE':
+            case "LIMIT_FILE_SIZE":
               throw new BadRequestException(
-                'File size exceeds the allowed limit',
+                "File size exceeds the allowed limit",
               );
-            case 'LIMIT_FILE_COUNT':
-              throw new BadRequestException('Too many files uploaded');
-            case 'LIMIT_UNEXPECTED_FILE':
-              throw new BadRequestException('Unexpected file field');
+            case "LIMIT_FILE_COUNT":
+              throw new BadRequestException("Too many files uploaded");
+            case "LIMIT_UNEXPECTED_FILE":
+              throw new BadRequestException("Unexpected file field");
             default:
               throw new BadRequestException(
                 `File upload error: ${error.message}`,
@@ -64,7 +64,7 @@ export class FileUploadErrorInterceptor implements NestInterceptor {
         }
 
         // Handle custom file filter errors
-        if (error.message && error.message.includes('extensions are allowed')) {
+        if (error.message && error.message.includes("extensions are allowed")) {
           throw new BadRequestException(error.message);
         }
 
@@ -79,16 +79,16 @@ function createFileUploadConfig(config: FileUploadConfig) {
   const finalConfig = { ...DEFAULT_FILE_CONFIG, ...config };
 
   const storage: StorageEngine =
-    finalConfig.storageType === 'memory'
+    finalConfig.storageType === "memory"
       ? memoryStorage()
       : diskStorage({
           destination: finalConfig.destination,
           filename: (req, file, callback) => {
             if (finalConfig.generateUniqueNames) {
               const uniqueSuffix =
-                Date.now() + '-' + Math.round(Math.random() * 1e9);
+                Date.now() + "-" + Math.round(Math.random() * 1e9);
               const ext = extname(file.originalname);
-              const name = file.originalname.replace(ext, '');
+              const name = file.originalname.replace(ext, "");
               callback(null, `${name}-${uniqueSuffix}${ext}`);
             } else {
               callback(
@@ -123,7 +123,7 @@ function createFileUploadConfig(config: FileUploadConfig) {
 
         if (!allowedExts.includes(fileExt)) {
           const error = new Error(
-            `Only files with ${finalConfig.allowedExtensions.join(', ')} extensions are allowed`,
+            `Only files with ${finalConfig.allowedExtensions.join(", ")} extensions are allowed`,
           );
           return callback(error);
         }

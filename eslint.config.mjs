@@ -8,7 +8,6 @@ export default tseslint.config(
   {
     ignores: [
       'eslint.config.mjs',
-      'libs/**/prisma/**',
       'scripts/**',
       'ecosystem.config.js',
     ],
@@ -39,6 +38,7 @@ export default tseslint.config(
       '@typescript-eslint/no-unsafe-call': 'off',
       '@typescript-eslint/no-unsafe-return': 'warn',
       '@typescript-eslint/no-unsafe-member-access': 'warn',
+      'prettier/prettier': 'off',
       '@typescript-eslint/no-unused-vars': [
         'warn',
         {

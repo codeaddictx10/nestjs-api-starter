@@ -1,4 +1,4 @@
-import { Response } from '../@types';
+import { Response } from "../@types";
 
 export function response<T>(
   status: boolean,
@@ -18,7 +18,7 @@ export function response<T>(
 
 export function successResponse<T>({
   data,
-  message = 'Success',
+  message = "Success",
   statusCode = 200,
   meta,
 }: {
@@ -31,7 +31,7 @@ export function successResponse<T>({
 }
 
 export function errorResponse<T>({
-  message = 'Error',
+  message = "Error",
   statusCode = 400,
   data,
   meta,

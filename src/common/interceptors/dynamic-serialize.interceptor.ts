@@ -4,13 +4,13 @@ import {
   ExecutionContext,
   Injectable,
   NestInterceptor,
-} from '@nestjs/common';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { instanceToPlain } from 'class-transformer';
-import { Reflector } from '@nestjs/core';
-import { SERIALIZE_OPTIONS_KEY } from '../decorators';
-import { SerializeDefaults } from '@common/@types';
+} from "@nestjs/common";
+import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
+import { instanceToPlain } from "class-transformer";
+import { Reflector } from "@nestjs/core";
+import { SERIALIZE_OPTIONS_KEY } from "../decorators";
+import { SerializeDefaults } from "@common/@types";
 
 @Injectable()
 export class DynamicSerializeInterceptor implements NestInterceptor {
@@ -37,7 +37,7 @@ export class DynamicSerializeInterceptor implements NestInterceptor {
     return next.handle().pipe(
       map((data) => {
         // If it's a primitive or already plain, just return it.
-        if (data == null || typeof data !== 'object') return data;
+        if (data == null || typeof data !== "object") return data;
 
         return instanceToPlain(data, { ...merged });
       }),

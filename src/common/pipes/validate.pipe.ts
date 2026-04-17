@@ -3,7 +3,7 @@ import {
   ArgumentMetadata,
   BadRequestException,
   ValidationPipe,
-} from '@nestjs/common';
+} from "@nestjs/common";
 
 @Injectable()
 export class ValidateInputPipe extends ValidationPipe {

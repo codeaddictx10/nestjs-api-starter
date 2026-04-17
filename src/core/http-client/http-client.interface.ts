@@ -1,6 +1,6 @@
-import { Observable } from 'rxjs';
-import { AxiosRequestConfig } from 'axios';
-import { ModuleMetadata, Type } from '@nestjs/common';
+import { Observable } from "rxjs";
+import { AxiosRequestConfig } from "axios";
+import { ModuleMetadata, Type } from "@nestjs/common";
 
 export interface HttpApiClientOptions {
   baseUrl?: string;
@@ -15,7 +15,7 @@ export interface HttpApiClientOptionsFactory {
 }
 
 export interface HttpApiClientAsyncOptions
-  extends Pick<ModuleMetadata, 'imports'> {
+  extends Pick<ModuleMetadata, "imports"> {
   useFactory?: (
     ...args: any[]
   ) => Promise<HttpApiClientOptions> | HttpApiClientOptions;
@@ -36,7 +36,7 @@ export interface RequestOptions extends Partial<AxiosRequestConfig> {
 
 export interface IHttpApiClient {
   makeRequest<T = any>(
-    method: 'get' | 'post' | 'put' | 'delete' | 'patch',
+    method: "get" | "post" | "put" | "delete" | "patch",
     endpoint: string,
     data?: any,
     options?: RequestOptions,

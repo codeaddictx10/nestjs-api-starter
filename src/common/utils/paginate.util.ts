@@ -1,4 +1,4 @@
-import { PaginationQueryDto } from '@common/dto';
+import { PaginationQueryDto } from "@common/dto";
 
 export interface PaginateOptions<T, TInclude = any> {
   model: {
@@ -7,7 +7,7 @@ export interface PaginateOptions<T, TInclude = any> {
   };
   paginationQuery: PaginationQueryDto;
   defaultOrderBy?: string;
-  defaultSortBy?: 'asc' | 'desc';
+  defaultSortBy?: "asc" | "desc";
   searchableFields?: (keyof T)[];
   condition?: Record<string, any>;
   include?: TInclude;
@@ -27,8 +27,8 @@ export interface PaginatedResult<T> {
 export async function paginate<T, TInclude = any>({
   model,
   paginationQuery,
-  defaultOrderBy = 'createdAt',
-  defaultSortBy = 'desc',
+  defaultOrderBy = "createdAt",
+  defaultSortBy = "desc",
   searchableFields = [],
   condition = {} as Record<string, any>,
   include = {} as TInclude,
@@ -50,7 +50,7 @@ export async function paginate<T, TInclude = any>({
     where.OR = searchableFields.map((field) => ({
       [field]: {
         contains: search,
-        mode: 'insensitive',
+        mode: "insensitive",
       },
     }));
   }

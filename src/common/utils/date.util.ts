@@ -1,8 +1,8 @@
-import dayjs, { Dayjs } from 'dayjs';
-import isToday from 'dayjs/plugin/isToday';
-import duration from 'dayjs/plugin/duration';
-import relativeTime from 'dayjs/plugin/relativeTime';
-import utc from 'dayjs/plugin/utc';
+import dayjs, { Dayjs } from "dayjs";
+import isToday from "dayjs/plugin/isToday";
+import duration from "dayjs/plugin/duration";
+import relativeTime from "dayjs/plugin/relativeTime";
+import utc from "dayjs/plugin/utc";
 
 dayjs.extend(isToday);
 dayjs.extend(duration);
@@ -19,7 +19,7 @@ export const parseDate = (date: Date | string) => parse(date);
  */
 export const formatDate = ({
   date,
-  formatStr = 'YYYY-MM-DD',
+  formatStr = "YYYY-MM-DD",
   withTime = true,
   toISOString = true,
 }: {

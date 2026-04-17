@@ -5,15 +5,15 @@ import {
   InjectionToken,
   Type,
   OptionalFactoryDependency,
-} from '@nestjs/common';
-import { HttpModule } from '@nestjs/axios';
-import { HttpApiClientService } from './http-api-client.service';
+} from "@nestjs/common";
+import { HttpModule } from "@nestjs/axios";
+import { HttpApiClientService } from "./http-api-client.service";
 import {
   HttpApiClientOptions,
   HttpApiClientAsyncOptions,
   HttpApiClientOptionsFactory,
-} from './http-client.interface';
-import { LoggerModule } from '../logger';
+} from "./http-client.interface";
+import { LoggerModule } from "../logger";
 
 @Module({
   imports: [HttpModule, LoggerModule],
@@ -57,7 +57,7 @@ export class HttpClientModule {
    */
   static forRoot(options: HttpApiClientOptions): DynamicModule {
     const optionsProvider: Provider = {
-      provide: 'HTTP_API_CLIENT_OPTIONS',
+      provide: "HTTP_API_CLIENT_OPTIONS",
       useValue: options,
     };
 
@@ -92,7 +92,7 @@ export class HttpClientModule {
    */
   static forFeature(options: HttpApiClientOptions): DynamicModule {
     const optionsProvider: Provider = {
-      provide: 'HTTP_API_CLIENT_OPTIONS',
+      provide: "HTTP_API_CLIENT_OPTIONS",
       useValue: options,
     };
 
@@ -151,14 +151,14 @@ export class HttpClientModule {
   ): Provider {
     if (options.useFactory) {
       return {
-        provide: 'HTTP_API_CLIENT_OPTIONS',
+        provide: "HTTP_API_CLIENT_OPTIONS",
         useFactory: options.useFactory,
         inject: options.inject || [],
       };
     }
 
     return {
-      provide: 'HTTP_API_CLIENT_OPTIONS',
+      provide: "HTTP_API_CLIENT_OPTIONS",
       useFactory: async (optionsFactory: any) =>
         // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access
         await optionsFactory.createHttpOptions(),

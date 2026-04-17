@@ -1,6 +1,6 @@
-import { Injectable, Inject, Optional, Logger } from '@nestjs/common';
-import { HttpService } from '@nestjs/axios';
-import { AxiosRequestConfig, AxiosResponse } from 'axios';
+import { Injectable, Inject, Optional, Logger } from "@nestjs/common";
+import { HttpService } from "@nestjs/axios";
+import { AxiosRequestConfig, AxiosResponse } from "axios";
 import {
   Observable,
   firstValueFrom,
@@ -8,12 +8,12 @@ import {
   catchError,
   retry,
   timer,
-} from 'rxjs';
+} from "rxjs";
 import {
   HttpApiClientOptions,
   RequestOptions,
   IHttpApiClient,
-} from './http-client.interface';
+} from "./http-client.interface";
 
 @Injectable()
 export class HttpApiClientService implements IHttpApiClient {
@@ -27,15 +27,15 @@ export class HttpApiClientService implements IHttpApiClient {
   constructor(
     private readonly httpService: HttpService,
     @Optional()
-    @Inject('HTTP_API_CLIENT_OPTIONS')
+    @Inject("HTTP_API_CLIENT_OPTIONS")
     options?: HttpApiClientOptions,
   ) {
-    this.baseUrl = options?.baseUrl || '';
+    this.baseUrl = options?.baseUrl || "";
     this.defaultHeaders = options?.defaultHeaders || {};
     this.timeout = options?.timeout || 10000;
     this.retries = options?.retries || 0;
     this.retryDelay = options?.retryDelay || 300;
-    this.logger.log('HttpApiClient initialized');
+    this.logger.log("HttpApiClient initialized");
   }
 
   /**
@@ -66,7 +66,7 @@ export class HttpApiClientService implements IHttpApiClient {
       this.retryDelay = options.retryDelay;
     }
 
-    this.logger.log('HttpApiClient configuration updated');
+    this.logger.log("HttpApiClient configuration updated");
   }
 
   /**
@@ -78,12 +78,12 @@ export class HttpApiClientService implements IHttpApiClient {
    * @returns Promise with typed response data
    */
   async makeRequest<T = any>(
-    method: 'get' | 'post' | 'put' | 'delete' | 'patch',
+    method: "get" | "post" | "put" | "delete" | "patch",
     endpoint: string,
     data?: any,
     options?: RequestOptions,
   ): Promise<T> {
-    const url = endpoint.startsWith('http')
+    const url = endpoint.startsWith("http")
       ? endpoint
       : `${this.baseUrl}${endpoint}`;
 
@@ -99,7 +99,7 @@ export class HttpApiClientService implements IHttpApiClient {
     try {
       let request$: Observable<AxiosResponse>;
       this.logger.log(`Calling ${method} on ${url}`);
-      request$ = ['get', 'delete'].includes(method)
+      request$ = ["get", "delete"].includes(method)
         ? this.httpService[method](url, axiosConfig as AxiosRequestConfig)
         : this.httpService[method](
             url,
@@ -116,9 +116,9 @@ export class HttpApiClientService implements IHttpApiClient {
               // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
               if (this.shouldRetryStatus(error.response?.status as number)) {
                 console.log(
-                  'Retrying request',
+                  "Retrying request",
                   error.response?.status,
-                  'for:',
+                  "for:",
                   url,
                 );
                 this.logger.warn(
@@ -128,9 +128,9 @@ export class HttpApiClientService implements IHttpApiClient {
               }
 
               console.log(
-                'Not retrying request',
+                "Not retrying request",
                 error.response?.status,
-                'for:',
+                "for:",
                 url,
               );
               return throwError(() => error);
@@ -157,12 +157,12 @@ export class HttpApiClientService implements IHttpApiClient {
   }
 
   makeRequest$<T = any>(
-    method: 'get' | 'post' | 'put' | 'delete' | 'patch',
+    method: "get" | "post" | "put" | "delete" | "patch",
     endpoint: string,
     data?: any,
     options?: RequestOptions,
   ): Observable<AxiosResponse<T>> {
-    const url = endpoint.startsWith('http')
+    const url = endpoint.startsWith("http")
       ? endpoint
       : `${this.baseUrl}${endpoint}`;
 
@@ -175,7 +175,7 @@ export class HttpApiClientService implements IHttpApiClient {
     const { ...axiosConfig } = requestConfig as RequestOptions;
 
     this.logger.log(`Calling ${method} on ${url}`);
-    const request$ = ['get', 'delete'].includes(method)
+    const request$ = ["get", "delete"].includes(method)
       ? this.httpService[method](url, axiosConfig as AxiosRequestConfig)
       : this.httpService[method](url, data, axiosConfig as AxiosRequestConfig);
 
@@ -187,7 +187,7 @@ export class HttpApiClientService implements IHttpApiClient {
    */
   private defaultErrorHandler = (error: any): Observable<never> => {
     const errorMessage =
-      error.response?.data?.message || error.message || 'API request failed';
+      error.response?.data?.message || error.message || "API request failed";
     const statusCode = error.response?.status || 500;
     return throwError(
       () => new Error(`API Error (${statusCode}): ${errorMessage}`),
@@ -195,7 +195,7 @@ export class HttpApiClientService implements IHttpApiClient {
   };
 
   async get<T = any>(endpoint: string, options?: RequestOptions): Promise<T> {
-    return this.makeRequest<T>('get', endpoint, undefined, options);
+    return this.makeRequest<T>("get", endpoint, undefined, options);
   }
 
   async post<T = any>(
@@ -203,7 +203,7 @@ export class HttpApiClientService implements IHttpApiClient {
     data?: any,
     options?: RequestOptions,
   ): Promise<T> {
-    return this.makeRequest<T>('post', endpoint, data, options);
+    return this.makeRequest<T>("post", endpoint, data, options);
   }
 
   async put<T = any>(
@@ -211,14 +211,14 @@ export class HttpApiClientService implements IHttpApiClient {
     data?: any,
     options?: RequestOptions,
   ): Promise<T> {
-    return this.makeRequest<T>('put', endpoint, data, options);
+    return this.makeRequest<T>("put", endpoint, data, options);
   }
 
   async delete<T = any>(
     endpoint: string,
     options?: RequestOptions,
   ): Promise<T> {
-    return this.makeRequest<T>('delete', endpoint, undefined, options);
+    return this.makeRequest<T>("delete", endpoint, undefined, options);
   }
 
   async patch<T = any>(
@@ -226,7 +226,7 @@ export class HttpApiClientService implements IHttpApiClient {
     data?: any,
     options?: RequestOptions,
   ): Promise<T> {
-    return this.makeRequest<T>('patch', endpoint, data, options);
+    return this.makeRequest<T>("patch", endpoint, data, options);
   }
 
   shouldRetryStatus(status: number): boolean {

@@ -1,12 +1,14 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get } from "@nestjs/common";
 import {
   HealthCheckService,
   HttpHealthIndicator,
   HealthCheck,
   MemoryHealthIndicator,
-} from '@nestjs/terminus';
+} from "@nestjs/terminus";
+import { AllowAnonymous } from "@thallesp/nestjs-better-auth";
 
-@Controller('health')
+@AllowAnonymous()
+@Controller("health")
 export class HealthController {
   constructor(
     private health: HealthCheckService,
@@ -14,21 +16,21 @@ export class HealthController {
     private memory: MemoryHealthIndicator,
   ) {}
 
-  @Get('/memory')
+  @Get("/memory")
   @HealthCheck()
   checkMemory() {
     return this.health.check([
-      () => this.memory.checkHeap('memory_heap', 150 * 1024 * 1024),
+      () => this.memory.checkHeap("memory_heap", 150 * 1024 * 1024),
     ]);
   }
 
-  @Get('http')
+  @Get("http")
   @HealthCheck()
   checkHttp() {
     const user = 2;
     return this.health.check([
       () =>
-        this.http.pingCheck('nestjs-docs' + user, 'https://docs.nestjs.com'),
+        this.http.pingCheck("nestjs-docs" + user, "https://docs.nestjs.com"),
     ]);
   }
 }
